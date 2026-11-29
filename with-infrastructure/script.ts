@@ -1,17 +1,36 @@
-const demoEmail = "demo@example.com";
-const demoPassword = "Demo2026";
+type LoginData = {
+  email: string;
+  password: string;
+};
+
+type StatusKind = "info" | "success" | "error";
+
+const demoLogin: LoginData = {
+  email: "demo@example.com",
+  password: "Demo2026",
+};
 const savedEmailKey = "login-session-email";
 
-const loginForm = document.querySelector("form");
-const emailInput = document.querySelector("#email");
-const passwordInput = document.querySelector("#password");
-const rememberInput = document.querySelector("#remember");
-const emailError = document.querySelector("#email-error");
-const passwordError = document.querySelector("#password-error");
-const formStatus = document.querySelector("#form-status");
+const loginForm = getElement("form", HTMLFormElement);
+const emailInput = getElement("#email", HTMLInputElement);
+const passwordInput = getElement("#password", HTMLInputElement);
+const rememberInput = getElement("#remember", HTMLInputElement);
+const emailError = getElement("#email-error", HTMLParagraphElement);
+const passwordError = getElement("#password-error", HTMLParagraphElement);
+const formStatus = getElement("#form-status", HTMLParagraphElement);
 const socialButtons = document.querySelectorAll(".social-buttons button");
 
-function getEmailError(email) {
+function getElement<T extends HTMLElement>(selector: string, elementType: new () => T): T {
+  const element = document.querySelector(selector);
+
+  if (!(element instanceof elementType)) {
+    throw new Error(`Не найден ожидаемый элемент ${selector}`);
+  }
+
+  return element;
+}
+
+function getEmailError(email: string): string {
   if (!email) {
     return "Введите электронную почту";
   }
@@ -23,7 +42,7 @@ function getEmailError(email) {
   return "";
 }
 
-function getPasswordError(password) {
+function getPasswordError(password: string): string {
   if (!password) {
     return "Введите пароль";
   }
@@ -35,18 +54,18 @@ function getPasswordError(password) {
   return "";
 }
 
-function showFieldError(input, error, message) {
+function showFieldError(input: HTMLInputElement, error: HTMLParagraphElement, message: string): void {
   error.textContent = message;
   error.hidden = message === "";
   input.setAttribute("aria-invalid", String(message !== ""));
 }
 
-function showStatus(message, kind = "info") {
+function showStatus(message: string, kind: StatusKind = "info"): void {
   formStatus.dataset.kind = kind;
   formStatus.textContent = message;
 }
 
-function readSavedEmail() {
+function readSavedEmail(): string | null {
   try {
     return localStorage.getItem(savedEmailKey);
   } catch {
@@ -54,7 +73,7 @@ function readSavedEmail() {
   }
 }
 
-function updateSavedEmail(email) {
+function updateSavedEmail(email: string): boolean {
   try {
     // Сохранённая почта служит отметкой об успешном входе
     if (email) {
@@ -69,13 +88,15 @@ function updateSavedEmail(email) {
   }
 }
 
-function handleSubmit(event) {
+function handleSubmit(event: SubmitEvent): void {
   event.preventDefault();
 
-  const email = emailInput.value.trim().toLowerCase();
-  const password = passwordInput.value;
-  const emailMessage = getEmailError(email);
-  const passwordMessage = getPasswordError(password);
+  const login: LoginData = {
+    email: emailInput.value.trim().toLowerCase(),
+    password: passwordInput.value,
+  };
+  const emailMessage = getEmailError(login.email);
+  const passwordMessage = getPasswordError(login.password);
 
   showFieldError(emailInput, emailError, emailMessage);
   showFieldError(passwordInput, passwordError, passwordMessage);
@@ -87,12 +108,12 @@ function handleSubmit(event) {
     return;
   }
 
-  if (email !== demoEmail || password !== demoPassword) {
+  if (login.email !== demoLogin.email || login.password !== demoLogin.password) {
     showStatus("Неверная почта или пароль", "error");
     return;
   }
 
-  const saved = updateSavedEmail(rememberInput.checked ? email : "");
+  const saved = updateSavedEmail(rememberInput.checked ? login.email : "");
   if (rememberInput.checked && !saved) {
     showStatus("Вход выполнен. Браузер не сохранил сессию");
     return;
@@ -128,7 +149,7 @@ for (const button of socialButtons) {
 }
 
 const savedEmail = readSavedEmail();
-if (savedEmail === demoEmail) {
+if (savedEmail === demoLogin.email) {
   emailInput.value = savedEmail;
   rememberInput.checked = true;
   showStatus("Сессия восстановлена", "success");
