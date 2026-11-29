@@ -9,7 +9,9 @@ body {
   margin: 0;
   background-color: #f1f4fb;
   color: #18243b;
-  font: 1rem/1.5 system-ui, sans-serif;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
 }
 
 header,
@@ -78,7 +80,9 @@ button {
   background-color: #fff;
   color: inherit;
   font: inherit;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 input[type="email"],
@@ -170,7 +174,6 @@ input:checked + label {
     transform: translateY(0);
   }
 }
-
 
 @media (max-width: 30rem) {
   main {

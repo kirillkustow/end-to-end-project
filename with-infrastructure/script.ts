@@ -54,7 +54,11 @@ function getPasswordError(password: string): string {
   return "";
 }
 
-function showFieldError(input: HTMLInputElement, error: HTMLParagraphElement, message: string): void {
+function showFieldError(
+  input: HTMLInputElement,
+  error: HTMLParagraphElement,
+  message: string,
+): void {
   error.textContent = message;
   error.hidden = message === "";
   input.setAttribute("aria-invalid", String(message !== ""));
