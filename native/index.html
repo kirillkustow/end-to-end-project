@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Вход в аккаунт</title>
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header>
@@ -14,7 +15,7 @@
       <h1 id="login-title">Вход в аккаунт</h1>
 
       <form method="post" aria-labelledby="login-title">
-        <div>
+        <div class="social-buttons">
           <!-- Эти кнопки не отправляют форму. -->
           <button type="button">Войти через VK</button>
           <button type="button">Войти через GitHub</button>
@@ -30,7 +31,7 @@
           <input type="password" id="password" name="password" autocomplete="current-password" required>
         </div>
 
-        <div>
+        <div class="remember-session">
           <input type="checkbox" id="remember" name="remember">
           <label for="remember">Сохранять сессию</label>
         </div>
