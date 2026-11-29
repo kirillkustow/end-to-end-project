@@ -56,7 +56,7 @@ function readSavedEmail() {
 
 function updateSavedEmail(email) {
   try {
-    // Сохранённая почта служит отметкой об успешном входе.
+    // Сохранённая почта служит отметкой об успешном входе
     if (email) {
       localStorage.setItem(savedEmailKey, email);
     } else {
@@ -101,7 +101,7 @@ function handleSubmit(event) {
   showStatus("Вход выполнен", "success");
 }
 
-// Ошибки показывает скрипт, поэтому отключаем подсказки браузера.
+// Ошибки показывает скрипт, поэтому отключаем подсказки браузера
 loginForm.noValidate = true;
 loginForm.addEventListener("submit", handleSubmit);
 
