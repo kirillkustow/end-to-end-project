@@ -1,14 +1,13 @@
-type LoginData = {
-  email: string;
-  password: string;
-};
+import {
+  demoLogin,
+  getEmailError,
+  getPasswordError,
+  matchesDemoLogin,
+  type LoginData,
+} from "./login";
 
 type StatusKind = "info" | "success" | "error";
 
-const demoLogin: LoginData = {
-  email: "demo@example.com",
-  password: "Demo2026",
-};
 const savedEmailKey = "login-session-email";
 
 const loginForm = getElement("form", HTMLFormElement);
@@ -28,30 +27,6 @@ function getElement<T extends HTMLElement>(selector: string, elementType: new ()
   }
 
   return element;
-}
-
-function getEmailError(email: string): string {
-  if (!email) {
-    return "Введите электронную почту";
-  }
-
-  if (emailInput.validity.typeMismatch) {
-    return "Введите корректный адрес электронной почты";
-  }
-
-  return "";
-}
-
-function getPasswordError(password: string): string {
-  if (!password) {
-    return "Введите пароль";
-  }
-
-  if (password.length < passwordInput.minLength) {
-    return `Пароль должен содержать не меньше ${passwordInput.minLength} символов`;
-  }
-
-  return "";
 }
 
 function showFieldError(
@@ -99,8 +74,8 @@ function handleSubmit(event: SubmitEvent): void {
     email: emailInput.value.trim().toLowerCase(),
     password: passwordInput.value,
   };
-  const emailMessage = getEmailError(login.email);
-  const passwordMessage = getPasswordError(login.password);
+  const emailMessage = getEmailError(login.email, emailInput.validity.typeMismatch);
+  const passwordMessage = getPasswordError(login.password, passwordInput.minLength);
 
   showFieldError(emailInput, emailError, emailMessage);
   showFieldError(passwordInput, passwordError, passwordMessage);
@@ -112,7 +87,7 @@ function handleSubmit(event: SubmitEvent): void {
     return;
   }
 
-  if (login.email !== demoLogin.email || login.password !== demoLogin.password) {
+  if (!matchesDemoLogin(login)) {
     showStatus("Неверная почта или пароль", "error");
     return;
   }
